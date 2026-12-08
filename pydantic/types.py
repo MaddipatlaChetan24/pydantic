@@ -2201,11 +2201,10 @@ class ByteSize(int):
 
         num = float(self)
         for unit in units:
-            if abs(num) < divisor:
-                if unit == 'B':
-                    return f'{num:0.0f}{separator}{unit}'
-                else:
-                    return f'{num:0.1f}{separator}{unit}'
+            if unit == 'B' and abs(num) < divisor:
+                return f'{num:0.0f}{separator}{unit}'
+            if unit != 'B' and round(abs(num), 1) < divisor:
+                return f'{num:0.1f}{separator}{unit}'
             num /= divisor
 
         return f'{num:0.1f}{separator}{final_unit}'
